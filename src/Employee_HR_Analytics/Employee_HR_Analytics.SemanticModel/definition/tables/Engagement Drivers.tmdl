@@ -1,0 +1,64 @@
+table 'Engagement Drivers'
+	lineageTag: 23af96a9-9923-445f-8dc7-44fb59b2a800
+
+	/// Links each driver score back to HR.
+	column EmployeeNumber
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 2def27b0-97bf-486b-8b70-a08e153908de
+		summarizeBy: none
+		sourceColumn: EmployeeNumber
+
+	/// Engagement driver name.
+	column Driver
+		dataType: string
+		lineageTag: 12651482-c147-4b3a-aec3-5f46d32d5a1b
+		sortByColumn: 'Driver Order'
+		summarizeBy: none
+		sourceColumn: Driver
+
+	/// Sort helper for Driver.
+	column 'Driver Order'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 4177842e-0a76-4e53-b0f4-550342fa8cca
+		summarizeBy: none
+		sourceColumn: Driver Order
+
+	/// Score on the 1-4 scale.
+	column Score
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ada4eb2-00e5-4ed1-8f99-c776ddac69a1
+		summarizeBy: none
+		sourceColumn: Score
+
+	partition 'Engagement Drivers' = m
+		mode: import
+		source =
+				let
+					DriverOrder = [
+						#"Job satisfaction" = 1,
+						#"Environment satisfaction" = 2,
+						#"Relationship satisfaction" = 3,
+						#"Work-life balance" = 4,
+						#"Job involvement" = 5
+					],
+					Selected = Table.SelectColumns(HR_Staging, {
+						"EmployeeNumber", "JobSatisfaction", "EnvironmentSatisfaction",
+						"RelationshipSatisfaction", "WorkLifeBalance", "JobInvolvement"
+					}),
+					Renamed = Table.RenameColumns(Selected, {
+						{"JobSatisfaction", "Job satisfaction"},
+						{"EnvironmentSatisfaction", "Environment satisfaction"},
+						{"RelationshipSatisfaction", "Relationship satisfaction"},
+						{"WorkLifeBalance", "Work-life balance"},
+						{"JobInvolvement", "Job involvement"}
+					}),
+					Unpivoted = Table.UnpivotOtherColumns(Renamed, {"EmployeeNumber"}, "Driver", "Score"),
+					WithOrder = Table.AddColumn(Unpivoted, "Driver Order",
+						each Record.FieldOrDefault(DriverOrder, [Driver], 99), Int64.Type)
+				in
+					WithOrder

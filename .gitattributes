@@ -1,0 +1,12 @@
+# Normalize line endings to LF in the repository so PBIR/TMDL diffs stay clean
+* text=auto eol=lf
+
+# Power BI binaries and images
+*.pbix binary
+*.pbit binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.zip binary

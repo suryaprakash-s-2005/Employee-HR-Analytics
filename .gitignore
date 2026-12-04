@@ -1,0 +1,15 @@
+# Power BI binaries and local archives
+*.pbix
+*.pbit
+archive/
+
+# Power BI Desktop per-user state (machine-specific paths)
+.pbi/
+**/localSettings.json
+**/cache.abf
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

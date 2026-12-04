@@ -1,0 +1,70 @@
+expression DataFolder = "D:\Codes\Projects\Power BI\Employee-HR-Analytics\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b7adf098-9db7-4752-bddb-20fd15ebde2e
+	annotation PBI_ResultType = Text
+
+expression HR_Staging =
+		let
+			Source = Csv.Document(
+				File.Contents(DataFolder & "\WA_Fn-UseC_-HR-Employee-Attrition.csv"),
+				[Delimiter = ",", Columns = 35, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+			),
+			Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			RemovedConstants = Table.RemoveColumns(Promoted, {"EmployeeCount", "Over18", "StandardHours"}),
+			Typed = Table.TransformColumnTypes(RemovedConstants, {
+				{"Age", Int64.Type}, {"Attrition", type text}, {"BusinessTravel", type text},
+				{"DailyRate", Int64.Type}, {"Department", type text}, {"DistanceFromHome", Int64.Type},
+				{"Education", Int64.Type}, {"EducationField", type text}, {"EmployeeNumber", Int64.Type},
+				{"EnvironmentSatisfaction", Int64.Type}, {"Gender", type text}, {"HourlyRate", Int64.Type},
+				{"JobInvolvement", Int64.Type}, {"JobLevel", Int64.Type}, {"JobRole", type text},
+				{"JobSatisfaction", Int64.Type}, {"MaritalStatus", type text}, {"MonthlyIncome", Int64.Type},
+				{"MonthlyRate", Int64.Type}, {"NumCompaniesWorked", Int64.Type}, {"OverTime", type text},
+				{"PercentSalaryHike", Int64.Type}, {"PerformanceRating", Int64.Type},
+				{"RelationshipSatisfaction", Int64.Type}, {"StockOptionLevel", Int64.Type},
+				{"TotalWorkingYears", Int64.Type}, {"TrainingTimesLastYear", Int64.Type},
+				{"WorkLifeBalance", Int64.Type}, {"YearsAtCompany", Int64.Type},
+				{"YearsInCurrentRole", Int64.Type}, {"YearsSinceLastPromotion", Int64.Type},
+				{"YearsWithCurrManager", Int64.Type}
+			}),
+			WithLeaver = Table.AddColumn(Typed, "Is Leaver", each if [Attrition] = "Yes" then 1 else 0, Int64.Type),
+			WithTenure = Table.AddColumn(WithLeaver, "Tenure Band", each
+				if [YearsAtCompany] <= 1 then "0-1"
+				else if [YearsAtCompany] <= 3 then "2-3"
+				else if [YearsAtCompany] <= 5 then "4-5"
+				else if [YearsAtCompany] <= 10 then "6-10"
+				else "10+", type text),
+			WithTenureOrder = Table.AddColumn(WithTenure, "Tenure Band Order", each
+				if [YearsAtCompany] <= 1 then 1
+				else if [YearsAtCompany] <= 3 then 2
+				else if [YearsAtCompany] <= 5 then 3
+				else if [YearsAtCompany] <= 10 then 4
+				else 5, Int64.Type),
+			WithAgeBand = Table.AddColumn(WithTenureOrder, "Age Band", each
+				if [Age] < 25 then "Under 25"
+				else if [Age] < 35 then "25-34"
+				else if [Age] < 45 then "35-44"
+				else if [Age] < 55 then "45-54"
+				else "55+", type text),
+			WithAgeOrder = Table.AddColumn(WithAgeBand, "Age Band Order", each
+				if [Age] < 25 then 1
+				else if [Age] < 35 then 2
+				else if [Age] < 45 then 3
+				else if [Age] < 55 then 4
+				else 5, Int64.Type),
+			WithPerformance = Table.AddColumn(WithAgeOrder, "Performance Label",
+				each "Rating " & Text.From([PerformanceRating]), type text),
+			WithJobSatLabel = Table.AddColumn(WithPerformance, "Job Satisfaction Level",
+				each Text.From([JobSatisfaction]), type text),
+			Reordered = Table.ReorderColumns(WithJobSatLabel, {
+				"EmployeeNumber", "Age", "Age Band", "Age Band Order", "Gender", "MaritalStatus",
+				"Department", "JobRole", "JobLevel", "Education", "EducationField", "BusinessTravel",
+				"OverTime", "DistanceFromHome", "MonthlyIncome", "DailyRate", "HourlyRate", "MonthlyRate",
+				"PercentSalaryHike", "StockOptionLevel", "TotalWorkingYears", "NumCompaniesWorked",
+				"TrainingTimesLastYear", "YearsAtCompany", "Tenure Band", "Tenure Band Order",
+				"YearsInCurrentRole", "YearsSinceLastPromotion", "YearsWithCurrManager", "Attrition",
+				"Is Leaver", "PerformanceRating", "Performance Label", "JobSatisfaction",
+				"Job Satisfaction Level",
+				"EnvironmentSatisfaction", "RelationshipSatisfaction", "WorkLifeBalance", "JobInvolvement"
+			})
+		in
+			Reordered
+	lineageTag: 24dcbcd6-a1a4-4e76-9ebf-f56fb40038ad

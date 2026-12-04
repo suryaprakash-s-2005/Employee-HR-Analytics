@@ -1,0 +1,120 @@
+table _Measures
+	lineageTag: 98fa1c5e-4a5e-4946-af72-f67b7d1c4e2c
+
+	/// Unused column; keeps the measure table valid.
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 0e0be142-ca40-45da-9af2-00316230386d
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	/// Distinct employees in the current filter context.
+	measure 'Total Employees' = DISTINCTCOUNT(HR[EmployeeNumber])
+		formatString: #,##0
+		lineageTag: 42bae089-11a2-493d-87bf-63640ac4e12f
+		displayFolder: "01 Core"
+
+	/// Employees who left (Attrition = Yes).
+	measure 'Attrition Count' = CALCULATE([Total Employees], HR[Is Leaver] = 1)
+		formatString: #,##0
+		lineageTag: 5f47ac5d-d9b1-4e21-bc7c-3b0f4fd45467
+		displayFolder: "01 Core"
+
+	/// Leavers divided by total employees.
+	measure 'Attrition Rate' = DIVIDE([Attrition Count], [Total Employees])
+		formatString: 0.0%
+		lineageTag: 6b181fc4-15dc-4048-9749-6b1cf6ca3be6
+		displayFolder: "01 Core"
+
+	/// Average monthly income in dataset currency units.
+	measure 'Avg Monthly Income' = AVERAGE(HR[MonthlyIncome])
+		formatString: \$#,##0
+		lineageTag: 9b6adbc0-4f98-4d6d-b053-11796e31a4d5
+		displayFolder: "02 Workforce"
+
+	/// Average employee age.
+	measure 'Avg Age' = AVERAGE(HR[Age])
+		formatString: 0.0
+		lineageTag: 615548d9-36a3-410d-a29c-43d6c34077e9
+		displayFolder: "02 Workforce"
+
+	/// Average years at the company.
+	measure 'Avg Tenure' = AVERAGE(HR[YearsAtCompany])
+		formatString: 0.0
+		lineageTag: eec3b521-e7db-4d06-ab0f-94d86df9e2c1
+		displayFolder: "02 Workforce"
+
+	/// Average years at the company for employees who left.
+	measure 'Avg Tenure of Leavers' = CALCULATE([Avg Tenure], HR[Is Leaver] = 1)
+		formatString: 0.0
+		lineageTag: 1c48b04d-3c3a-49b2-a985-c61a0631eeaa
+		displayFolder: "02 Workforce"
+
+	/// Employees with PerformanceRating = 4.
+	measure 'High Performers' = CALCULATE([Total Employees], HR[PerformanceRating] = 4)
+		formatString: #,##0
+		lineageTag: 3d55c4ff-f234-4dab-8591-4f653b542265
+		displayFolder: "03 Performance"
+
+	/// Share of employees rated 4.
+	measure '% High Performers' = DIVIDE([High Performers], [Total Employees])
+		formatString: 0.0%
+		lineageTag: 548ee4eb-f94b-4f87-9958-495f66fab411
+		displayFolder: "03 Performance"
+
+	/// Average performance rating (observed values 3 and 4).
+	measure 'Avg Performance Rating' = AVERAGE(HR[PerformanceRating])
+		formatString: 0.00
+		lineageTag: e6dcd21d-a98e-428a-854d-8575ff448fbb
+		displayFolder: "03 Performance"
+
+	/// Average job satisfaction on the 1-4 scale.
+	measure 'Avg Job Satisfaction' = AVERAGE(HR[JobSatisfaction])
+		formatString: 0.00
+		lineageTag: 60fded41-9d43-443f-87f8-6d995490a24a
+		displayFolder: "04 Satisfaction"
+
+	/// Average environment satisfaction on the 1-4 scale.
+	measure 'Avg Environment Satisfaction' = AVERAGE(HR[EnvironmentSatisfaction])
+		formatString: 0.00
+		lineageTag: 7fd36666-6ce9-47ee-8af4-30ef75d5d3f4
+		displayFolder: "04 Satisfaction"
+
+	/// Employees scoring job satisfaction 1 or 2.
+	measure 'Low Job Satisfaction' = CALCULATE([Total Employees], HR[JobSatisfaction] <= 2)
+		formatString: #,##0
+		lineageTag: 89ab0e64-b499-4b02-b83a-02988dbb225f
+		displayFolder: "04 Satisfaction"
+
+	/// Share of employees scoring job satisfaction 1 or 2.
+	measure '% Low Job Satisfaction' = DIVIDE([Low Job Satisfaction], [Total Employees])
+		formatString: 0.0%
+		lineageTag: e3d0e21f-7022-42b2-9494-5ce07e9c8d1b
+		displayFolder: "04 Satisfaction"
+
+	/// Average score across the five engagement drivers on the 1-4 scale.
+	measure 'Avg Driver Score' = AVERAGE('Engagement Drivers'[Score])
+		formatString: 0.00
+		lineageTag: 5dd3cb14-0812-46bb-abb7-eb1183cc2514
+		displayFolder: "04 Satisfaction"
+
+	/// Attrition rate for employees who work overtime.
+	measure 'OverTime Attrition Rate' = CALCULATE([Attrition Rate], HR[OverTime] = "Yes")
+		formatString: 0.0%
+		lineageTag: 7b3f1194-f526-480f-aa88-aa534cc4230c
+		displayFolder: "05 Attrition drivers"
+
+	/// Attrition rate for employees who do not work overtime.
+	measure 'Non-OverTime Attrition Rate' = CALCULATE([Attrition Rate], HR[OverTime] = "No")
+		formatString: 0.0%
+		lineageTag: 1daed5b3-b1cb-411d-8d19-0572c2a16c99
+		displayFolder: "05 Attrition drivers"
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [Placeholder = text], {})
+				in
+					Source

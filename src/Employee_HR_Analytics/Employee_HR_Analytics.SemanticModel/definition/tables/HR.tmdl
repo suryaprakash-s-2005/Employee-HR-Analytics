@@ -1,0 +1,314 @@
+table HR
+	lineageTag: 74e51365-fa18-4df4-8df4-2dc01e571aa8
+
+	/// Unique employee identifier (1-2068 across 1,470 rows).
+	column EmployeeNumber
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 59f0cbdc-a574-44bc-b3a1-f3f427576ab4
+		summarizeBy: none
+		sourceColumn: EmployeeNumber
+
+	/// Employee age in years.
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 97568a28-feca-4890-a7ab-bc9911aead0d
+		summarizeBy: none
+		sourceColumn: Age
+
+	/// Age grouped into five bands.
+	column 'Age Band'
+		dataType: string
+		lineageTag: 5b9d976f-c258-4837-9a81-ea83ecb08b38
+		sortByColumn: 'Age Band Order'
+		summarizeBy: none
+		sourceColumn: Age Band
+
+	/// Sort helper for Age Band.
+	column 'Age Band Order'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 1ba734f6-0b77-43e2-a49d-c808aaa98578
+		summarizeBy: none
+		sourceColumn: Age Band Order
+
+	/// Female / Male.
+	column Gender
+		dataType: string
+		lineageTag: 8dc816aa-8237-46d3-b04c-ef5e66cb7923
+		summarizeBy: none
+		sourceColumn: Gender
+
+	/// Divorced / Married / Single.
+	column MaritalStatus
+		dataType: string
+		lineageTag: 27a9910c-3123-44b2-a312-8da2b2f7f037
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+	/// Human Resources / Research & Development / Sales.
+	column Department
+		dataType: string
+		lineageTag: 5b1a9264-313a-4708-9ea2-ffc43cef8376
+		summarizeBy: none
+		sourceColumn: Department
+
+	/// One of nine job roles.
+	column JobRole
+		dataType: string
+		lineageTag: 65314b0f-8f1d-4f78-a2c2-ec3dbfcbc783
+		summarizeBy: none
+		sourceColumn: JobRole
+
+	/// Job level 1-5.
+	column JobLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: b7d27bd4-3493-4fe3-be2a-f3f992db13ab
+		summarizeBy: none
+		sourceColumn: JobLevel
+
+	/// Education level 1-5.
+	column Education
+		dataType: int64
+		formatString: 0
+		lineageTag: d01623ee-1a08-4584-a93d-8f0bf3e85b43
+		summarizeBy: none
+		sourceColumn: Education
+
+	/// One of six education fields.
+	column EducationField
+		dataType: string
+		lineageTag: 4d63b892-7988-42cc-ab74-e37f6eae5f15
+		summarizeBy: none
+		sourceColumn: EducationField
+
+	/// Non-Travel / Travel_Frequently / Travel_Rarely.
+	column BusinessTravel
+		dataType: string
+		lineageTag: 33123830-b1bd-4631-ad13-52fe123b770d
+		summarizeBy: none
+		sourceColumn: BusinessTravel
+
+	/// Whether the employee works overtime.
+	column OverTime
+		dataType: string
+		lineageTag: 549fdeb8-ed25-42fd-9e49-ff49ba69de16
+		summarizeBy: none
+		sourceColumn: OverTime
+
+	/// Distance from home (1-29).
+	column DistanceFromHome
+		dataType: int64
+		formatString: 0
+		lineageTag: a3f79731-66b7-4536-8ba5-5db088d6ebad
+		summarizeBy: none
+		sourceColumn: DistanceFromHome
+
+	/// Monthly income in dataset currency units.
+	column MonthlyIncome
+		dataType: int64
+		formatString: \$#,##0
+		lineageTag: 4d23ac88-3478-49ee-a308-5d5bbd5e8eb0
+		summarizeBy: none
+		sourceColumn: MonthlyIncome
+
+	/// Daily rate.
+	column DailyRate
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 724709b4-f89c-48d9-8b8c-2f43c4b829a6
+		summarizeBy: none
+		sourceColumn: DailyRate
+
+	/// Hourly rate.
+	column HourlyRate
+		dataType: int64
+		formatString: #,##0
+		lineageTag: b780f9fe-3e53-4265-ba34-5d761b6f8490
+		summarizeBy: none
+		sourceColumn: HourlyRate
+
+	/// Monthly rate.
+	column MonthlyRate
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 92757ecc-e332-4577-87b4-b2566a7cdabb
+		summarizeBy: none
+		sourceColumn: MonthlyRate
+
+	/// Percent salary hike (11-25).
+	column PercentSalaryHike
+		dataType: int64
+		formatString: 0
+		lineageTag: ad41f66d-e72c-4a48-84c5-7324e4b01a62
+		summarizeBy: none
+		sourceColumn: PercentSalaryHike
+
+	/// Stock option level 0-3.
+	column StockOptionLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 1df9fc32-4056-4456-8dfa-42362061ab33
+		summarizeBy: none
+		sourceColumn: StockOptionLevel
+
+	/// Total years of work experience.
+	column TotalWorkingYears
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b43b151-8f72-441b-85d0-eebc0681e1b1
+		summarizeBy: none
+		sourceColumn: TotalWorkingYears
+
+	/// Number of previous employers.
+	column NumCompaniesWorked
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d3a1b6d-5a7e-49b0-aa54-f9ebb02eb084
+		summarizeBy: none
+		sourceColumn: NumCompaniesWorked
+
+	/// Training sessions attended last year.
+	column TrainingTimesLastYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c9798df-52e9-470e-8e3c-babf24b0e29d
+		summarizeBy: none
+		sourceColumn: TrainingTimesLastYear
+
+	/// Years at the company.
+	column YearsAtCompany
+		dataType: int64
+		formatString: 0
+		lineageTag: c557ba58-133a-44df-82f7-92dddb31f78d
+		summarizeBy: none
+		sourceColumn: YearsAtCompany
+
+	/// Years at company grouped into five bands.
+	column 'Tenure Band'
+		dataType: string
+		lineageTag: cfc84c9b-7d6f-4220-a6be-74a36932b34d
+		sortByColumn: 'Tenure Band Order'
+		summarizeBy: none
+		sourceColumn: Tenure Band
+
+	/// Sort helper for Tenure Band.
+	column 'Tenure Band Order'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: a0209ccc-6d40-4c2f-94f2-69c6f41c0a9c
+		summarizeBy: none
+		sourceColumn: Tenure Band Order
+
+	/// Years in the current role.
+	column YearsInCurrentRole
+		dataType: int64
+		formatString: 0
+		lineageTag: ace0c815-e400-4d49-bff4-ab3b00de9604
+		summarizeBy: none
+		sourceColumn: YearsInCurrentRole
+
+	/// Years since the last promotion.
+	column YearsSinceLastPromotion
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b25ed4d-38f2-4699-9659-af3f54c55d08
+		summarizeBy: none
+		sourceColumn: YearsSinceLastPromotion
+
+	/// Years with the current manager.
+	column YearsWithCurrManager
+		dataType: int64
+		formatString: 0
+		lineageTag: d5a28e6d-05b3-41e5-a186-3971e9e71c78
+		summarizeBy: none
+		sourceColumn: YearsWithCurrManager
+
+	/// Yes / No. Target of the analysis.
+	column Attrition
+		dataType: string
+		lineageTag: a19a44e4-b6aa-48e0-a6da-72b5f8f34c1a
+		summarizeBy: none
+		sourceColumn: Attrition
+
+	/// 1 when Attrition = Yes, else 0.
+	column 'Is Leaver'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 3bb1dd9c-014d-4ceb-ae66-d8f4f64604b2
+		summarizeBy: none
+		sourceColumn: Is Leaver
+
+	/// Observed values are 3 and 4 only.
+	column PerformanceRating
+		dataType: int64
+		formatString: 0
+		lineageTag: 07725068-f85d-42c8-ada5-4e3c69bd94ce
+		summarizeBy: none
+		sourceColumn: PerformanceRating
+
+	/// Rating 3 / Rating 4.
+	column 'Performance Label'
+		dataType: string
+		lineageTag: b808cce1-4775-4bed-b1cb-59619baf7c72
+		summarizeBy: none
+		sourceColumn: Performance Label
+
+	/// Job satisfaction, 1-4 scale.
+	column JobSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 14bca9ed-9dff-4b2e-8c06-0bbfa3bca937
+		summarizeBy: none
+		sourceColumn: JobSatisfaction
+
+	/// Text label (1-4) for the job satisfaction scale.
+	column 'Job Satisfaction Level'
+		dataType: string
+		lineageTag: dc836599-dba1-45fe-b1e7-ba47f98f0f09
+		sortByColumn: JobSatisfaction
+		summarizeBy: none
+		sourceColumn: Job Satisfaction Level
+
+	/// Environment satisfaction, 1-4 scale.
+	column EnvironmentSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 63494a4e-047b-4ee1-b52a-b850401e639e
+		summarizeBy: none
+		sourceColumn: EnvironmentSatisfaction
+
+	/// Relationship satisfaction, 1-4 scale.
+	column RelationshipSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e57aaf6-ed4c-43ec-86bd-03746395039a
+		summarizeBy: none
+		sourceColumn: RelationshipSatisfaction
+
+	/// Work-life balance, 1-4 scale.
+	column WorkLifeBalance
+		dataType: int64
+		formatString: 0
+		lineageTag: 503fc298-42ea-44d8-aec7-95704f5cd63f
+		summarizeBy: none
+		sourceColumn: WorkLifeBalance
+
+	/// Job involvement, 1-4 scale.
+	column JobInvolvement
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ed65974-0f58-46d9-bb44-24cb48273eec
+		summarizeBy: none
+		sourceColumn: JobInvolvement
+
+	partition HR = m
+		mode: import
+		source =
+				HR_Staging
