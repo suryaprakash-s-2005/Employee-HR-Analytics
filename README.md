@@ -134,13 +134,26 @@ description in the model, so the field list is self-documenting.
 └── README.md
 ```
 
-## Open and refresh
+## Open on your PC or laptop
 
-1. Open `src/Employee_HR_Analytics/Employee_HR_Analytics.pbip` in Power BI Desktop
-   (PBIP support is enabled by default in current versions).
-2. If the data does not load, open **Transform data → Edit parameters** and set `DataFolder`
-   to the `data` folder of your clone, then **Refresh**.
-3. The report uses Import mode; the CSV is read at refresh time, not at open time.
+### Prerequisites
+
+- **Windows** with **Power BI Desktop** (latest version recommended; Power BI Desktop is not available natively on macOS or Linux).
+- In current Power BI Desktop builds, PBIP/PBIR support is built in. If an older build fails to open the project, go to **File → Options and settings → Options → Preview features**, enable **Power BI project (.pbip) save option** and **Store reports using enhanced metadata format (PBIR)**, and restart Power BI Desktop.
+
+### Steps
+
+1. **Get the repository locally:**
+   Clone the repo with Git, or click **Code → Download ZIP** on GitHub and extract it to a short local folder (for example, `C:\Projects\Employee-HR-Analytics`). Avoid OneDrive/SharePoint-synced folders if possible.
+2. **Open the Power BI Project:**
+   Double-click `src\Employee_HR_Analytics\Employee_HR_Analytics.pbip` (or open Power BI Desktop and use **File → Open report → Browse**).
+3. **Update the `DataFolder` parameter:**
+   Because the repo stores plain-text PBIP definitions without cached `.pbix` data, the report reads the CSV from your local `data` folder on refresh:
+   - On the **Home** ribbon, click **Transform data → Edit parameters**.
+   - Set `DataFolder` to the full path of the `data` folder on your machine (for example, `C:\Projects\Employee-HR-Analytics\data` — with **no trailing backslash**).
+   - Click **OK**.
+4. **Refresh the data:**
+   Click **Apply changes** (if prompted) or **Refresh** on the **Home** ribbon. Power BI will import the 1,470 rows from `data/WA_Fn-UseC_-HR-Employee-Attrition.csv` in Import mode and populate all four pages.
 
 ## Data source
 
